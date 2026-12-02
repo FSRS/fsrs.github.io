@@ -96,9 +96,9 @@
     </script>
   </head>
   <body
-    class="bg-gray-100 dark:bg-gray-900 flex flex-col items-center justify-center min-h-screen p-4">
+    class="bg-nc-bg text-nc-tx flex flex-col items-center justify-center min-h-screen p-4 max-[550px]:px-1">
     <div
-      class="relative bg-white p-4 sm:p-6 rounded-xl shadow-lg w-full max-w-5xl">
+      class="relative bg-nc-header p-4 max-[550px]:px-[0.4rem] sm:p-6 rounded-xl shadow-lg w-full max-w-5xl">
       <div class="absolute top-3 left-3 flex items-center gap-1">
         <button
           id="lang-toggle"
@@ -111,7 +111,7 @@
           id="install-app-btn"
           type="button"
           hidden
-          class="relative inline-flex w-9 h-9 shrink-0 items-center justify-center p-2 text-gray-700 dark:text-gray-300 leading-none opacity-[0.65] hover:opacity-100 transition-opacity"
+          class="relative inline-flex w-9 h-9 shrink-0 items-center justify-center p-2 text-gray-700 dark:text-gray-100 leading-none opacity-[0.65] hover:opacity-100 transition-opacity peer"
           data-tooltip="Install app"
           data-i18n-tooltip="tooltip_install"
           aria-label="Install app">
@@ -131,7 +131,7 @@
             <path d="M5 17v3h14v-3" />
           </svg>
           <span
-            class="offline-cache-dot install-cache-dot"
+            class="install-cache-dot hidden max-[550px]:block absolute right-[0.3rem] bottom-[0.3rem] w-2 h-2 border border-white dark:border-gray-900 rounded-full bg-[#22c55e]"
             hidden
             aria-hidden="true"></span>
         </button>
@@ -139,7 +139,7 @@
           id="offline-cache-status"
           type="button"
           hidden
-          class="relative inline-flex w-9 h-9 shrink-0 items-center justify-center p-2 text-gray-700 dark:text-gray-300 leading-none opacity-[0.65] hover:opacity-100 transition-opacity"
+          class="relative inline-flex w-9 h-9 shrink-0 items-center justify-center p-2 text-gray-700 dark:text-gray-100 leading-none opacity-[0.65] hover:opacity-100 transition-opacity max-[550px]:peer-[:not([hidden])]:hidden"
           data-tooltip="Offline resources are ready."
           data-i18n-tooltip="tooltip_offline_ready"
           aria-label="Offline resources are ready">
@@ -157,7 +157,7 @@
             <path d="M5 3.5h11l3 3v14H5Z" />
             <path d="M8 3.5v6h8v-5M8 20.5v-7h8v7" />
           </svg>
-          <span class="offline-cache-dot" aria-hidden="true"></span>
+          <span class="absolute right-[0.3rem] bottom-[0.3rem] w-2 h-2 border border-white dark:border-gray-900 rounded-full bg-[#22c55e]" aria-hidden="true"></span>
         </button>
       </div>
 
@@ -210,14 +210,14 @@
 
       <h1
         id="sudoku-title-calligraphy-text"
-        class="text-3xl font-bold text-center text-gray-800 mb-2">
+        class="text-3xl font-bold text-center text-gray-800 dark:text-gray-50 mb-2 font-fira">
         <a
           href="https://fsrs.darksabun.club/"
           class="hover:underline font-calligraphy"
           >fsrs</a
         >
         <span id="sudoku-title-text">
-          <a href="./" class="hover:underline text-gray-800 dark:text-gray-100"
+          <a href="./" class="hover:underline text-gray-800 dark:text-gray-50"
             >Daily Sudoku</a
           ></span
         ><span id="year-sticker">v3</span>
@@ -225,80 +225,80 @@
 
       <div
         id="puzzle-selectors"
-        class="mb-2 flex items-center justify-between gap-4 flex-wrap">
-        <div class="flex items-center gap-2">
+        class="mb-2 flex items-center justify-between gap-4 flex-wrap max-[550px]:flex-col max-[550px]:items-stretch max-[550px]:gap-2">
+        <div class="flex items-center gap-2 max-[550px]:justify-between">
           <label for="date-select" class="text-lg font-medium">Date</label>
           <select
             id="date-select"
-            class="block p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></select>
+            class="block p-2 border rounded-md shadow-sm focus:ring-blue-500"></select>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 max-[550px]:justify-between">
           <label for="level-select" class="text-lg font-medium">Level</label>
           <select
             id="level-select"
-            class="block p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></select>
+            class="block p-2 border rounded-md shadow-sm focus:ring-blue-500"></select>
         </div>
       </div>
 
-      <div class="layout-wrapper mt-2">
-        <div class="left-col">
+      <div class="flex flex-col min-[880px]:flex-row min-[880px]:gap-8 min-[880px]:items-start mt-2">
+        <div class="flex-1 w-full max-w-full mx-auto min-[550px]:max-w-[38rem] min-[880px]:max-w-[42rem]">
           <div
             id="message-area"
-            class="flex items-center justify-center text-center mb-2 text-xs font-semibold min-h-18"></div>
+            class="flex items-center justify-center text-center mb-2 text-xs font-semibold min-h-12 max-h-24 overflow-y-auto"></div>
 
           <div
             id="sudoku-grid"
             class="sudoku-grid grid grid-cols-1 w-full border-2 border-gray-700 relative">
             <svg
               id="drawing-layer"
-              class="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"></svg>
+              class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible"></svg>
           </div>
 
           <div
             id="puzzle-info"
-            class="flex justify-between text-sm text-gray-600 mt-2 px-1 font-semibold">
+            class="flex justify-between text-sm text-gray-600 dark:text-gray-200 mt-2 px-1 font-semibold">
             <span id="puzzle-level" class="flex-1 text-left"></span>
             <span id="puzzle-timer" class="text-center"></span>
             <span id="puzzle-score" class="flex-1 text-right"></span>
           </div>
         </div>
 
-        <div class="right-col">
+        <div class="flex-1 w-full mx-auto flex flex-col gap-2 min-[880px]:max-w-[22rem] min-[880px]:mt-14">
           <div
             class="flex items-stretch justify-center gap-2 w-full mt-1"
             id="mode-selector">
             <button
               id="mode-toggle-btn"
-              class="control-btn active min-[880px]:flex-1 flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-100"
+              class="control-btn active min-[880px]:flex-1 flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-nc-header"
               data-i18n="btn_number">
               Number(Z)
             </button>
             <button
               data-mode="draw"
-              class="control-btn min-[880px]:flex-1 flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-100"
+              class="control-btn min-[880px]:flex-1 flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-nc-header"
               data-i18n="btn_draw">
               Draw(X)
             </button>
             <button
               data-mode="color"
-              class="control-btn min-[880px]:flex-1 flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-100"
+              class="control-btn min-[880px]:flex-1 flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-nc-header"
               data-i18n="btn_color">
               Color(C)
             </button>
             <button
               id="vague-hint-btn"
-              class="control-btn min-[880px]:flex-[0.5] flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-100"
+              class="control-btn min-[880px]:flex-[0.5] flex flex-col items-center justify-center px-4 py-1 min-[880px]:py-0 min-[880px]:h-14 text-sm font-semibold text-center min-[880px]:[word-spacing:100vw] whitespace-normal leading-normal border border-gray-300 dark:border-gray-600 rounded-md shadow-sm bg-nc-header"
               data-i18n="btn_vague_hint">
               ?(V)
             </button>
             <div
               id="difficulty-lamp"
-              class="w-4 h-8 rounded-sm border border-gray-400 ml-1 my-auto"
+              class="h-8 rounded-sm ml-1 my-auto w-3 border-2 border-nc-tx shrink-0 transition-[background-color] duration-300 ease-[ease]"
               data-tooltip="Difficulty Indicator"
               data-i18n-tooltip="tooltip_difficulty"></div>
           </div>
 
-          <div class="numpad-grid" id="number-pad"></div>
+          <div class="grid grid-cols-9 gap-1 min-[880px]:grid-cols-3" id="number-pad"></div>
 
           <div
             id="action-buttons-container"
@@ -307,9 +307,9 @@
               id="undo-btn"
               data-tooltip="Undo the last action (Ctrl+Z)."
               data-i18n-tooltip="tooltip_undo"
-              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-100 leading-tight whitespace-normal">
+              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md shadow-sm text-gray-700 dark:text-gray-100 bg-nc-header hover:bg-nc-border dark:hover:bg-gray-600 leading-tight whitespace-normal dark:disabled:text-gray-100! dark:disabled:border-gray-600! dark:disabled:hover:bg-gray-600!">
               <span data-i18n="btn_undo">Undo</span
-              ><span class="shortcut-indicator text-xs opacity-75 mt-0.5"
+              ><span class="max-[550px]:hidden text-xs opacity-75 mt-0.5"
                 >(Ctrl+Z)</span
               >
             </button>
@@ -317,9 +317,9 @@
               id="redo-btn"
               data-tooltip="Redo the last undone action (Ctrl+Y)."
               data-i18n-tooltip="tooltip_redo"
-              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-100 leading-tight whitespace-normal">
+              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md shadow-sm text-gray-700 dark:text-gray-100 bg-nc-header hover:bg-nc-border dark:hover:bg-gray-600 leading-tight whitespace-normal dark:disabled:text-gray-100! dark:disabled:border-gray-600! dark:disabled:hover:bg-gray-600!">
               <span data-i18n="btn_redo">Redo</span
-              ><span class="shortcut-indicator text-xs opacity-75 mt-0.5"
+              ><span class="max-[550px]:hidden text-xs opacity-75 mt-0.5"
                 >(Ctrl+Y)</span
               >
             </button>
@@ -327,9 +327,9 @@
               id="auto-pencil-btn"
               data-tooltip="Fill all empty cells with possible candidates (A)."
               data-i18n-tooltip="tooltip_auto_pencil"
-              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 leading-tight whitespace-normal">
+              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 leading-tight whitespace-normal dark:bg-indigo-700 dark:hover:bg-[#3730a3]">
               <span data-i18n="btn_auto_pencil">Auto-Pencil</span
-              ><span class="shortcut-indicator text-xs opacity-80 mt-0.5"
+              ><span class="max-[550px]:hidden text-xs opacity-80 mt-0.5"
                 >(A)</span
               >
             </button>
@@ -337,9 +337,9 @@
               id="solve-btn"
               data-tooltip="Open the GUI Solver Mode (S)."
               data-i18n-tooltip="tooltip_solve"
-              class="hidden w-full flex flex-col items-center justify-center py-2 px-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 leading-tight whitespace-normal">
+              class="hidden w-full flex flex-col items-center justify-center py-2 px-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 leading-tight whitespace-normal dark:bg-green-700 dark:hover:bg-[#166534]">
               <span data-i18n="btn_solve">Solve</span
-              ><span class="shortcut-indicator text-xs opacity-80 mt-0.5"
+              ><span class="max-[550px]:hidden text-xs opacity-80 mt-0.5"
                 >(S)</span
               >
             </button>
@@ -347,9 +347,9 @@
               id="clear-btn"
               data-tooltip="Clear all user-entered numbers and pencil marks (Q)."
               data-i18n-tooltip="tooltip_reset"
-              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-100 leading-tight whitespace-normal">
+              class="w-full flex flex-col items-center justify-center py-2 px-1 border text-sm font-medium rounded-md shadow-sm leading-tight whitespace-normal border-[#fca5a5] text-[#b91c1c] bg-red-50 hover:bg-red-100 dark:border-[#ef4444] dark:text-red-200 dark:bg-[#7f1d1d] dark:hover:bg-[#991b1b]">
               <span data-i18n="btn_reset">Quick Reset</span
-              ><span class="shortcut-indicator text-xs opacity-75 mt-0.5"
+              ><span class="max-[550px]:hidden text-xs opacity-75 mt-0.5"
                 >(Q)</span
               >
             </button>
@@ -357,9 +357,9 @@
               id="clear-draw-btn"
               data-tooltip="Clear all drawn lines (W)."
               data-i18n-tooltip="tooltip_wipe_draw"
-              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-100 leading-tight whitespace-normal">
+              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md shadow-sm text-gray-700 dark:text-gray-100 bg-nc-header leading-tight whitespace-normal">
               <span data-i18n="btn_wipe_draw">Wipe Draw</span
-              ><span class="shortcut-indicator text-xs opacity-75 mt-0.5"
+              ><span class="max-[550px]:hidden text-xs opacity-75 mt-0.5"
                 >(W)</span
               >
             </button>
@@ -367,9 +367,9 @@
               id="clear-colors-btn"
               data-tooltip="Erase all cell and candidate colors, circles, and crosses (E)."
               data-i18n-tooltip="tooltip_wipe_colors"
-              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-100 leading-tight whitespace-normal">
+              class="w-full flex flex-col items-center justify-center py-2 px-1 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md shadow-sm text-gray-700 dark:text-gray-100 bg-nc-header hover:bg-nc-border dark:hover:bg-gray-600 leading-tight whitespace-normal">
               <span data-i18n="btn_wipe_colors">Erase Colors</span
-              ><span class="shortcut-indicator text-xs opacity-75 mt-0.5"
+              ><span class="max-[550px]:hidden text-xs opacity-75 mt-0.5"
                 >(E)</span
               >
             </button>
@@ -377,20 +377,20 @@
 
           <div
             id="solver-bar-container"
-            class="hidden flex-col p-3 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 shadow-inner gap-2 mt-2">
+            class="hidden flex-col p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-nc-header shadow-inner gap-2 mt-2">
             <div class="flex items-center gap-[0.35rem] h-12 mb-2">
               <button
                 id="solver-prev-btn"
                 data-tooltip="Previous Step"
                 data-i18n-tooltip="tooltip_prev_step"
-                class="flex items-center justify-center w-8 h-8 flex-shrink-0 border border-gray-300 dark:border-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors rounded">
+                class="flex items-center justify-center w-8 h-8 flex-shrink-0 border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors rounded">
                 ◀
               </button>
               <button
                 id="solver-next-btn"
                 data-tooltip="Next Step"
                 data-i18n-tooltip="tooltip_next_step"
-                class="flex items-center justify-center w-8 h-8 flex-shrink-0 border border-gray-300 dark:border-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors rounded">
+                class="flex items-center justify-center w-8 h-8 flex-shrink-0 border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors rounded">
                 ▶
               </button>
 
@@ -398,14 +398,14 @@
                 id="solver-view-all-btn"
                 data-tooltip="View all applicable techniques on the current board state"
                 data-i18n-tooltip="tooltip_view_all"
-                class="flex items-center justify-center h-8 px-1 flex-shrink-0 border border-gray-300 dark:border-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors text-sm rounded">
+                class="flex items-center justify-center h-8 px-1 flex-shrink-0 border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors text-sm rounded dark:disabled:border-gray-600! dark:disabled:hover:bg-gray-700!">
                 A
               </button>
               <button
                 id="solver-back-from-all-btn"
                 data-tooltip="Back to Solver Mode"
                 data-i18n-tooltip="tooltip_back_solver"
-                class="hidden flex items-center justify-center h-8 px-1 flex-shrink-0 border border-gray-300 dark:border-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors text-sm rounded"
+                class="hidden flex items-center justify-center h-8 px-1 flex-shrink-0 border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold dark:text-white transition-colors text-sm rounded"
                 data-i18n="solver_back_btn">
                 Back
               </button>
@@ -419,22 +419,22 @@
 
               <span
                 id="solver-step-fraction"
-                class="text-sm font-mono font-semibold text-gray-700 dark:text-gray-200 flex-shrink-0 min-w-14 text-right whitespace-pre"></span>
+                class="text-sm font-mono font-semibold text-gray-700 dark:text-gray-100 flex-shrink-0 min-w-14 text-right whitespace-pre"></span>
 
               <div
                 id="solver-timeline-wrapper"
                 class="relative flex-grow rounded-sm cursor-pointer touch-none shadow-inner h-8 bg-gray-900">
                 <div
                   id="solver-timeline"
-                  class="absolute inset-0 flex overflow-hidden rounded-sm border border-gray-700 dark:border-black h-full"></div>
+                  class="absolute inset-0 flex overflow-hidden rounded-sm border border-gray-700 h-full"></div>
                 <div
                   id="solver-focus-bar"
-                  class="absolute z-10 rounded-sm pointer-events-none shadow-md -top-1 -bottom-1 w-3.5 bg-transparent border-2 border-[var(--nc-tx-1)] left-0 -translate-x-1/2 transition-all duration-75 ease-linear"></div>
+                  class="absolute z-10 rounded-sm pointer-events-none shadow-md -top-1 -bottom-1 w-3.5 bg-transparent border-2 border-nc-tx left-0 -translate-x-1/2 transition-all duration-75 ease-linear"></div>
               </div>
             </div>
             <div
               id="solver-summary-list"
-              class="max-h-[4.5rem] overflow-y-auto flex flex-col gap-0 pr-2"></div>
+              class="max-[879px]:max-h-[7.8rem] min-[880px]:max-h-[clamp(10rem,calc(80vw-30rem),25.6rem)] overflow-y-auto flex flex-col gap-0 pr-2"></div>
           </div>
 
           <div id="solver-link-container" class="text-center mt-2"></div>
@@ -444,7 +444,7 @@
               <textarea
                 id="puzzle-string"
                 rows="1"
-                class="flex-1 shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full text-xs border-gray-300 rounded-md p-2 resize-y whitespace-pre font-mono min-h-[42px] overflow-x-auto overflow-y-hidden"
+                class="flex-1 shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full text-xs border-gray-300 dark:border-gray-600 rounded-md p-2 resize-y whitespace-pre font-fira min-h-[42px] overflow-x-auto overflow-y-hidden"
                 placeholder="Enter 81 characters, ASCII Grid, &#10;or YZF Library string..."
                 data-i18n-placeholder="placeholder_puzzle"></textarea>
 
@@ -461,7 +461,7 @@
                   id="copy-btn"
                   data-tooltip="Copy puzzle data to clipboard."
                   data-i18n-tooltip="tooltip_copy"
-                  class="h-full flex flex-col items-center justify-center px-4 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors whitespace-nowrap"
+                  class="h-full flex flex-col items-center justify-center px-4 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors whitespace-nowrap dark:bg-[#6366f1] dark:border-[#818cf8] dark:hover:bg-[#818cf8]"
                   data-i18n="btn_copy">
                   Copy
                 </button>
@@ -474,8 +474,8 @@
 
     <div
       id="date-modal"
-      class="fixed inset-0 z-20 hidden items-center justify-center bg-black/50">
-      <div class="bg-white p-6 rounded-lg shadow-xl w-80">
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+      <div class="bg-nc-header p-6 rounded-lg shadow-xl w-80 border border-nc-border dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600">
         <h3
           class="text-lg font-medium text-center mb-2"
           data-i18n="modal_date_title">
@@ -491,11 +491,11 @@
           class="w-full border p-2 rounded-md text-center mb-2" />
         <div
           id="date-error"
-          class="text-red-600 text-sm font-semibold h-5 mb-2 text-center"></div>
+          class="text-red-600 dark:text-[#f87171] text-sm font-semibold h-5 mb-2 text-center"></div>
         <div class="flex justify-between">
           <button
             id="date-cancel-btn"
-            class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300"
+            class="px-4 py-2 rounded-md bg-transparent border border-nc-border text-nc-tx hover:bg-nc-border dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
             data-i18n="btn_cancel">
             Cancel
           </button>
@@ -511,8 +511,8 @@
 
     <div
       id="candidate-modal"
-      class="fixed inset-0 z-10 hidden items-center justify-center">
-      <div class="bg-white p-6 rounded-lg shadow-xl">
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+      <div class="bg-nc-header p-6 rounded-lg shadow-xl border border-nc-border dark:bg-gray-800 dark:text-gray-100 dark:border-gray-600">
         <h3
           id="candidate-modal-title"
           class="text-lg font-medium text-center mb-2"
@@ -522,7 +522,7 @@
         <div id="candidate-grid" class="grid grid-cols-3 gap-2"></div>
         <button
           id="close-modal-btn"
-          class="mt-2 w-full px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300"
+          class="mt-2 w-full px-4 py-2 rounded-md bg-transparent border border-nc-border text-nc-tx hover:bg-nc-border dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
           data-i18n="btn_close">
           Close
         </button>
@@ -533,7 +533,7 @@
       id="resume-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100">
         <h3
           class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
           data-i18n="modal_resume_title">
@@ -545,7 +545,7 @@
           >
           <span
             id="resume-level-text"
-            class="font-bold text-gray-800 dark:text-gray-100"
+            class="font-bold text-gray-800 dark:text-gray-300"
             >Level X</span
           ><span id="resume-desc-suffix" data-i18n="modal_resume_desc_suffix"
             >.</span
@@ -554,13 +554,13 @@
         <div class="flex flex-col gap-3">
           <button
             id="resume-btn"
-            class="w-full px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 shadow-sm transition-colors dark:bg-[#2563eb] dark:hover:bg-[#3b82f6]"
             data-i18n="btn_resume">
             Resume Puzzle
           </button>
           <button
             id="new-game-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-200 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-700 dark:hover:bg-gray-600"
             data-i18n="btn_new_game">
             New Game
           </button>
@@ -571,15 +571,15 @@
       id="solver-confirm-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700">
         <h3
-          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_solver_title">
           Enter Solver Mode
         </h3>
         <p
           id="solver-confirm-text"
-          class="text-gray-600 dark:text-gray-300 mb-6 text-sm"></p>
+          class="text-gray-600 dark:text-gray-200 mb-6 text-sm"></p>
         <div class="flex flex-col gap-3">
           <button
             id="solver-current-btn"
@@ -595,7 +595,7 @@
           </button>
           <button
             id="solver-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_cancel">
             Cancel
           </button>
@@ -606,13 +606,13 @@
       id="solver-first-time-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700">
         <h3
-          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_solver_first_title">
           Enter Solver Mode?
         </h3>
-        <p class="text-gray-600 dark:text-gray-300 mb-6 text-sm">
+        <p class="text-gray-600 dark:text-gray-200 mb-6 text-sm">
           <span data-i18n="modal_solver_first_desc"
             >Are you sure you want to use the Solver?</span
           >
@@ -632,7 +632,7 @@
           </button>
           <button
             id="solver-first-time-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_solver_deny">
             not really
           </button>
@@ -643,13 +643,13 @@
       id="hint-confirm-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200">
         <h3
-          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_hint_title">
           Reveal Hint?
         </h3>
-        <p class="text-gray-600 mb-6 text-sm">
+        <p class="text-gray-600 dark:text-gray-200 mb-6 text-sm">
           <span data-i18n="modal_hint_desc"
             >Are you sure you want to use a hint?</span
           >
@@ -669,7 +669,7 @@
           </button>
           <button
             id="hint-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_hint_deny">
             not really
           </button>
@@ -680,9 +680,9 @@
       id="copy-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700 relative">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-600 relative dark:bg-gray-800 dark:text-gray-100">
         <h3
-          class="text-xl font-bold mb-6 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-6 text-gray-800 dark:text-gray-50"
           data-i18n="modal_copy_title">
           Copy Board Data
         </h3>
@@ -708,13 +708,13 @@
           </button>
           <button
             id="copy-image-btn"
-            class="w-full px-4 py-2 bg-purple-600 text-white font-semibold rounded-md hover:bg-purple-700 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-purple-600 text-white font-semibold rounded-md hover:bg-purple-700 shadow-sm transition-colors dark:bg-[#a855f7] dark:border dark:border-[#c084fc] dark:hover:bg-[#c084fc]"
             data-i18n="btn_copy_image">
             Copy Grid as Image
           </button>
           <button
             id="copy-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_cancel">
             Cancel
           </button>
@@ -725,14 +725,14 @@
       id="completion-share-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700 relative">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700 relative">
         <h3
-          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_share_results_title">
           Share Results
         </h3>
         <p
-          class="text-gray-600 dark:text-gray-300 mb-6 text-sm"
+          class="text-gray-600 dark:text-gray-200 mb-6 text-sm"
           data-i18n="modal_share_results_desc">
           Choose a format to copy your completion time.
         </p>
@@ -751,7 +751,7 @@
           </button>
           <button
             id="completion-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_cancel">
             Cancel
           </button>
@@ -762,26 +762,26 @@
       id="reset-confirm-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700 relative">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-600 relative dark:bg-gray-800 dark:text-gray-100">
         <h3
-          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_reset_title">
           Quick Reset?
         </h3>
         <p
-          class="text-gray-600 dark:text-gray-300 mb-6 text-sm"
+          class="text-gray-600 dark:text-gray-200 mb-6 text-sm"
           data-i18n="modal_reset_desc">
           Clear all the progress?
         </p>
         <div class="flex flex-col gap-3">
           <button
             id="reset-confirm-btn"
-            class="w-full flex flex-col items-center justify-center px-4 py-2 bg-red-600 text-white font-semibold rounded-md hover:bg-red-700 shadow-sm transition-colors">
+            class="w-full flex flex-col items-center justify-center px-5 py-1.5 bg-red-600 text-white font-semibold rounded-md hover:bg-red-700 shadow-sm transition-all duration-150 ease-[ease-in-out]">
             <span data-i18n="btn_clear_board">Clear Board</span>
           </button>
           <button
             id="reset-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-5 py-1.5 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-all duration-150 ease-[ease-in-out] dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_cancel">
             Cancel
           </button>
@@ -792,26 +792,26 @@
       id="autopencil-confirm-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700 relative">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-600 relative dark:bg-gray-800 dark:text-gray-100">
         <h3
-          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_autopencil_title">
           Auto-Pencil
         </h3>
         <p
-          class="text-gray-600 dark:text-gray-300 mb-6 text-sm"
+          class="text-gray-600 dark:text-gray-200 mb-6 text-sm"
           data-i18n="modal_autopencil_desc">
           Overwrite all the pencil marks?
         </p>
         <div class="flex flex-col gap-3">
           <button
             id="autopencil-confirm-btn"
-            class="w-full flex flex-col items-center justify-center px-4 py-2 bg-indigo-600 text-white font-semibold rounded-md hover:bg-indigo-700 shadow-sm transition-colors">
+            class="w-full flex flex-col items-center justify-center px-4 py-2 bg-indigo-600 text-white font-semibold rounded-md hover:bg-indigo-700 shadow-sm transition-colors dark:bg-[#4f46e5] dark:hover:bg-[#4338ca]">
             <span data-i18n="btn_confirm">Confirm</span>
           </button>
           <button
             id="autopencil-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-100 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-700 dark:hover:bg-gray-600"
             data-i18n="btn_cancel">
             Cancel
           </button>
@@ -822,15 +822,15 @@
       id="share-modal"
       class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-700 relative">
+        class="bg-nc-header p-6 rounded-lg shadow-xl w-80 text-center border border-gray-200 dark:border-gray-600 relative dark:bg-gray-800 dark:text-gray-100">
         <h3
-          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_share_title">
           Share Puzzle Link
         </h3>
         <p
           id="share-modal-desc"
-          class="text-gray-600 dark:text-gray-300 mb-6 text-sm"
+          class="text-gray-600 dark:text-gray-200 mb-6 text-sm"
           data-i18n="modal_share_desc">
           What do you want to share?
         </p>
@@ -850,7 +850,7 @@
           </button>
           <button
             id="share-cancel-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_cancel">
             Cancel
           </button>
@@ -871,7 +871,7 @@
           </button>
           <button
             id="share-back-btn"
-            class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+            class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors dark:bg-gray-600 dark:hover:bg-gray-700"
             data-i18n="btn_back">
             Back
           </button>
@@ -880,11 +880,11 @@
     </div>
     <div
       id="preferences-modal"
-      class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50">
+      class="fixed inset-0 z-[100] hidden items-start pt-[7.5vh] justify-center bg-black/50">
       <div
-        class="bg-white dark:bg-gray-800 p-3 sm:p-4 rounded-lg shadow-xl w-[95vw] max-w-sm flex flex-col border border-gray-200 dark:border-gray-700 relative max-h-[85vh] overflow-hidden">
+        class="bg-nc-header p-3 sm:p-4 rounded-lg shadow-xl w-[95vw] max-w-sm flex flex-col border border-gray-200 dark:border-gray-600 relative max-h-[85vh] overflow-hidden dark:bg-gray-800 dark:text-gray-100">
         <h3
-          class="text-lg font-bold mb-2 text-gray-800 dark:text-gray-100"
+          class="text-lg font-bold mb-2 text-gray-800 dark:text-gray-50"
           data-i18n="modal_pref_title">
           Preferences
         </h3>
@@ -892,7 +892,7 @@
         <div
           id="preferences-tabs"
           role="tablist"
-          class="mb-2 flex border-b border-gray-300 dark:border-gray-700">
+          class="mb-2 flex border-b border-gray-300 dark:border-gray-600">
           <button
             id="pref-tab-general"
             type="button"
@@ -900,7 +900,7 @@
             aria-selected="true"
             aria-controls="pref-panel-general"
             data-pref-tab="general"
-            class="pref-tab"
+            class="-mb-px px-3 py-1.5 border-b-2 border-transparent text-[0.875rem] font-semibold text-gray-500 transition-[color,border-color] duration-150 ease-[ease-in-out] hover:text-gray-700 aria-selected:text-blue-600 aria-selected:border-blue-600 dark:text-gray-400 dark:hover:text-gray-300 dark:aria-selected:text-blue-400 dark:aria-selected:border-blue-400"
             data-i18n="pref_tab_general">
             General
           </button>
@@ -911,7 +911,7 @@
             aria-selected="false"
             aria-controls="pref-panel-techniques"
             data-pref-tab="techniques"
-            class="pref-tab"
+            class="-mb-px px-3 py-1.5 border-b-2 border-transparent text-[0.875rem] font-semibold text-gray-500 transition-[color,border-color] duration-150 ease-[ease-in-out] hover:text-gray-700 aria-selected:text-blue-600 aria-selected:border-blue-600 dark:text-gray-400 dark:hover:text-gray-300 dark:aria-selected:text-blue-400 dark:aria-selected:border-blue-400"
             data-i18n="pref_tab_techniques">
             Techniques
           </button>
@@ -922,7 +922,7 @@
             aria-selected="false"
             aria-controls="pref-panel-lab"
             data-pref-tab="lab"
-            class="pref-tab"
+            class="-mb-px px-3 py-1.5 border-b-2 border-transparent text-[0.875rem] font-semibold text-gray-500 transition-[color,border-color] duration-150 ease-[ease-in-out] hover:text-gray-700 aria-selected:text-blue-600 aria-selected:border-blue-600 dark:text-gray-400 dark:hover:text-gray-300 dark:aria-selected:text-blue-400 dark:aria-selected:border-blue-400"
             data-i18n="pref_tab_lab">
             Lab
           </button>
@@ -930,7 +930,7 @@
 
         <div
           id="preferences-scroll-container"
-          class="flex-1 min-h-0 overflow-y-auto pr-1 custom-scrollbar">
+          class="flex-1 min-h-0 overflow-y-auto pr-2 overscroll-contain custom-scrollbar">
           <div
             id="pref-panel-general"
             role="tabpanel"
@@ -939,10 +939,10 @@
               <button
                 id="theme-toggle"
                 type="button"
-                class="w-full h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200"
+                class="w-full h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 group"
                 aria-labelledby="theme-toggle-label">
                 <svg
-                  class="theme-toggle-icon"
+                  class="block flex-[0_0_1.25rem] w-5 h-5 opacity-55 transition-[opacity,filter] duration-150 ease-[ease] group-hover:opacity-100 group-hover:[filter:drop-shadow(0_0_2px_currentColor)]"
                   width="20"
                   height="20"
                   viewBox="0 0 24 24"
@@ -964,7 +964,7 @@
 
             <div
               id="difficulty-engine-preference"
-              class="h-8 flex items-center justify-between gap-3 text-sm text-gray-800 dark:text-gray-200">
+              class="h-8 flex items-center justify-between gap-3 text-sm text-gray-800 dark:text-gray-50">
               <label
                 for="difficulty-engine-select"
                 class="font-medium flex items-center gap-2">
@@ -993,7 +993,7 @@
               </label>
               <select
                 id="difficulty-engine-select"
-                class="mb-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2 py-1 text-sm">
+                class="mb-1 rounded border bg-nc-header px-2 py-1 text-sm">
                 <option value="skfr">skfr</option>
                 <option value="se">SE</option>
                 <option value="old-se">SE 1.2.1</option>
@@ -1001,7 +1001,7 @@
             </div>
 
             <div
-              class="h-8 flex items-center justify-between gap-3 text-sm text-gray-800 dark:text-gray-200">
+              class="h-8 flex items-center justify-between gap-3 text-sm text-gray-800 dark:text-gray-50">
               <label
                 for="display-mode-select"
                 class="font-medium flex items-center gap-2">
@@ -1029,7 +1029,7 @@
               </label>
               <select
                 id="display-mode-select"
-                class="mt-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2 py-1 text-sm">
+                class="mt-1 rounded border bg-nc-header px-2 py-1 text-sm">
                 <option value="A" data-i18n="pref_display_mode_a">Phone</option>
                 <option value="B" data-i18n="pref_display_mode_b">
                   Numpad
@@ -1038,7 +1038,7 @@
             </div>
 
             <div
-              class="mt-1 h-8 flex items-center justify-between gap-3 text-sm text-gray-800 dark:text-gray-200">
+              class="mt-1 h-8 flex items-center justify-between gap-3 text-sm text-gray-800 dark:text-gray-50">
               <label
                 for="highlight-mode-select"
                 class="font-medium flex items-center gap-2">
@@ -1069,7 +1069,7 @@
               </label>
               <select
                 id="highlight-mode-select"
-                class="mt-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2 py-1 text-sm">
+                class="mt-1 rounded border bg-nc-header px-2 py-1 text-sm">
                 <option value="cell" data-i18n="pref_highlight_mode_cell">
                   Whole Cell
                 </option>
@@ -1085,11 +1085,11 @@
               <label
                 data-tooltip="Number mode: click a candidate to set it, right-click to erase it."
                 data-i18n-tooltip="pref_experimental_mode_tooltip_desktop"
-                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 cursor-pointer">
+                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 cursor-pointer">
                 <input
                   type="checkbox"
                   id="experimental-mode-toggle"
-                  class="w-4 h-4 mx-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shrink-0" />
+                  class="w-4 h-4 mx-0.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 shrink-0" />
                 <span class="block" data-i18n="pref_experimental_mode"
                   >Direct Candidate Input</span
                 >
@@ -1100,11 +1100,11 @@
               <label
                 data-tooltip="Draw mode: right-click a candidate to draw a dashed line. Color mode: right-click to apply the previous color."
                 data-i18n-tooltip="pref_lab_drawing_tooltip_desktop"
-                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 cursor-pointer">
+                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 cursor-pointer">
                 <input
                   type="checkbox"
                   id="lab-drawing-toggle"
-                  class="w-4 h-4 mx-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shrink-0" />
+                  class="w-4 h-4 mx-0.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 shrink-0" />
                 <span class="block" data-i18n="pref_lab_drawing"
                   >Quick Draw &amp; Color</span
                 >
@@ -1115,11 +1115,11 @@
               <label
                 data-tooltip="Once Auto-Pencil has been used, applies the Lv.0 techniques (candidate elimination and singles) after every change until none remain."
                 data-i18n-tooltip="pref_auto_single_tooltip"
-                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 cursor-pointer">
+                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 cursor-pointer">
                 <input
                   type="checkbox"
                   id="auto-single-toggle"
-                  class="w-4 h-4 mx-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shrink-0" />
+                  class="w-4 h-4 mx-0.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 shrink-0" />
                 <span class="block" data-i18n="pref_auto_single"
                   >Auto Single</span
                 >
@@ -1130,11 +1130,11 @@
               <label
                 data-tooltip="When you copy your result in Discord format, appends the initial grid drawn with emoji."
                 data-i18n-tooltip="pref_discord_grid_tooltip"
-                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 cursor-pointer">
+                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 cursor-pointer">
                 <input
                   type="checkbox"
                   id="discord-grid-toggle"
-                  class="w-4 h-4 mx-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shrink-0" />
+                  class="w-4 h-4 mx-0.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 shrink-0" />
                 <span class="block" data-i18n="pref_discord_grid"
                   >Initial Grid in Discord Copy</span
                 >
@@ -1148,11 +1148,11 @@
             aria-labelledby="pref-tab-techniques">
             <div class="h-8">
               <label
-                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 cursor-pointer">
+                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 cursor-pointer">
                 <input
                   type="checkbox"
                   id="ahs-hls-toggle"
-                  class="w-4 h-4 mx-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shrink-0" />
+                  class="w-4 h-4 mx-0.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 shrink-0" />
                 <span class="block" data-i18n="pref_ahs_hls"
                   >Use hls in AHS logic</span
                 >
@@ -1161,11 +1161,11 @@
 
             <div class="h-8">
               <label
-                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 cursor-pointer">
+                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 cursor-pointer">
                 <input
                   type="checkbox"
                   id="dof2-fish-toggle"
-                  class="w-4 h-4 mx-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shrink-0" />
+                  class="w-4 h-4 mx-0.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 shrink-0" />
                 <span class="block" data-i18n="pref_dof2_fish"
                   >Use DOF 2 Fish in Chain</span
                 >
@@ -1173,13 +1173,13 @@
             </div>
 
             <div
-              class="pb-2 mb-2 border-b border-gray-300 dark:border-gray-700">
+              class="pb-2 mb-2 border-b border-gray-300 dark:border-gray-600">
               <label
-                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-200 cursor-pointer">
+                class="h-8 flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-50 cursor-pointer">
                 <input
                   type="checkbox"
                   id="toggle-uniqueness-btn"
-                  class="w-4 h-4 mx-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shrink-0" />
+                  class="w-4 h-4 mx-0.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 shrink-0" />
                 <div>
                   <span class="block" data-i18n="pref_uniqueness"
                     >Enable Uniqueness Techniques</span
@@ -1189,14 +1189,14 @@
             </div>
 
             <p
-              class="text-xs text-gray-500 mb-2 italic"
+              class="text-xs text-gray-500 dark:text-gray-300 mb-2 italic"
               data-i18n="pref_drag_hint">
               Drag & drop to reorder solver priority.
             </p>
 
             <div
               id="technique-list-container"
-              class="flex flex-col gap-1"></div>
+              class="flex flex-col gap-1 mb-4"></div>
           </div>
 
           <div
@@ -1214,23 +1214,23 @@
         </div>
 
         <div
-          class="mt-3 flex justify-between gap-2 pt-3 border-t border-gray-300 dark:border-gray-700">
+          class="mt-3 flex justify-between gap-2 pt-3 border-t border-gray-300 dark:border-gray-600">
           <button
             id="pref-default-btn"
-            class="px-2 py-1 bg-red-600 text-white text-sm font-semibold rounded hover:bg-red-700 shadow-sm transition-colors"
+            class="px-5 py-1.5 bg-red-600 text-white text-sm font-semibold rounded-md hover:bg-red-700 shadow-sm transition-all duration-150 ease-[ease-in-out]"
             data-i18n="btn_pref_reset">
             Reset
           </button>
           <div class="flex gap-2">
             <button
               id="pref-cancel-btn"
-              class="px-2 py-1 bg-gray-200 text-gray-800 text-sm font-semibold rounded hover:bg-gray-300 shadow-sm transition-colors"
+              class="px-5 py-1.5 bg-gray-200 text-gray-800 dark:text-gray-50 text-sm font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-all duration-150 ease-[ease-in-out] dark:bg-gray-600 dark:hover:bg-gray-700"
               data-i18n="btn_cancel">
               Cancel
             </button>
             <button
               id="pref-save-btn"
-              class="px-3 py-1 bg-blue-600 text-white text-sm font-semibold rounded hover:bg-blue-700 shadow-sm transition-colors"
+              class="px-5 py-1.5 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700 shadow-sm transition-all duration-150 ease-[ease-in-out]"
               data-i18n="btn_pref_save">
               Save
             </button>
@@ -1245,16 +1245,16 @@
       aria-modal="true"
       aria-labelledby="install-help-title">
       <div
-        class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-xl w-[90vw] max-w-sm border border-gray-200 dark:border-gray-700">
+        class="bg-nc-header p-4 max-[550px]:px-[0.4rem] rounded-lg shadow-xl w-[90vw] max-w-sm border border-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100">
         <h3
           id="install-help-title"
-          class="text-lg font-bold mb-3 text-gray-800 dark:text-gray-100"
+          class="text-lg font-bold mb-3 text-gray-800 dark:text-gray-50"
           data-i18n="modal_install_title">
           Install App
         </h3>
         <p
           id="install-help-message"
-          class="text-sm text-gray-700 dark:text-gray-300 mb-4"
+          class="text-sm text-gray-700 dark:text-gray-100 mb-4"
           data-i18n="install_ios_instructions">
           Open the browser's Share menu, choose Add to Home Screen, turn on Open
           as Web App, and then tap Add.
@@ -1262,7 +1262,7 @@
         <button
           id="install-help-close-btn"
           type="button"
-          class="w-full px-4 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
+          class="w-full px-4 py-2 bg-gray-200 text-gray-800 dark:text-gray-50 font-semibold rounded-md hover:bg-gray-300 shadow-sm transition-colors"
           data-i18n="btn_cancel">
           Close
         </button>
